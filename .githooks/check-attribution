@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+attribution='co-authored-by:.*(claude|anthropic|copilot|openai|gpt|gemini|cursor|noreply@)|generated (with|by)|🤖'
+if grep -Ein "$attribution" "${1:--}" >&2; then
+  echo "tool attribution found on the lines above, remove it" >&2
+  exit 1
+fi
