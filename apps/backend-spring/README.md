@@ -102,6 +102,8 @@ mvn -B verify -Dgroups=integration              # only the Testcontainers suite
 docker build -t backend-spring .
 ```
 
+`verify` fails when line coverage of the whole module drops below 70 %; only the classes compiled from `src/main` count, nothing is excluded. The figure is measured on the tests that ran, so a partial run such as `-Dgroups=integration` can fall under it: add `-Djacoco.haltOnFailure=false` to keep the report without failing. Run with `clean` when comparing figures, because the agent appends to `target/jacoco.exec`.
+
 `PlatformFlowIntegrationTest` (tag `integration`) starts `postgres:16-alpine` and `apache/kafka:3.9.1`, the images of `infra/docker-compose.yml`, and checks the whole path on real infrastructure: Flyway on PostgreSQL, `POST /api/transactions` through the outbox to `transaction.raw`, `transaction.scored` to an open alert, `agent.events` to a run awaiting approval, and an admin approval to `agent.commands`, every message validated against `libs/contracts`. It needs a Docker daemon: without one the class is reported as skipped (`@Testcontainers(disabledWithoutDocker = true)`), so the build still passes on machines without Docker. GitHub runners have Docker, so CI runs it as part of `mvn -B verify`.
 
 The other tests need no Docker. The migrations only use SQL accepted by both PostgreSQL and H2, so the `@DataJpaTest` slices run the real Flyway scripts without Docker. The messaging tests validate payloads against `../../libs/contracts/events` (override with `-Dcontracts.dir=...`), so run them from a full checkout.
