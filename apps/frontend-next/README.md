@@ -27,7 +27,9 @@ Agent: `/agent` lists runs with their status and follows `/api/stream/agent`; `/
 npm ci
 npm run dev        # http://localhost:3000
 npm run lint
-npm test           # vitest + testing-library; npm run test:coverage for a report
+npm test           # vitest + testing-library with coverage, fails under 70 %
 npm run build
 docker build --build-arg NEXT_PUBLIC_API_BASE_URL=http://localhost:8080 -t frontend-next .
 ```
+
+Coverage is measured on `src/lib`, `src/components` and `src/hooks`, untested files included, and `npm test` fails when lines, statements, functions or branches drop under 70 %. A single file run through `npm test -- <file>` only covers part of that set and fails the thresholds, so use `npx vitest run <file>` for a focused loop.
