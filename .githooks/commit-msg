@@ -13,7 +13,7 @@ if ! printf '%s\n' "$header" | grep -Eq "^($types)(\([a-z0-9-]+\))?!?: [a-z0-9].
   exit 1
 fi
 
-if grep -v '^#' "$msg_file" | grep -Eiq 'co-authored-by:.*(claude|anthropic|copilot|openai|gpt|gemini|cursor|noreply@)|generated (with|by)|🤖'; then
+if ! grep -v '^#' "$msg_file" | sh "$(dirname "$0")/check-attribution"; then
   echo "commit-msg: remove tool attribution lines before committing" >&2
   exit 1
 fi
