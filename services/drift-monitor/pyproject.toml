@@ -36,5 +36,5 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
-addopts = "--cov=monitor --cov-report=term-missing"
+addopts = "--cov=monitor --cov-report=term-missing --cov-fail-under=70"
 filterwarnings = ["ignore::SyntaxWarning", "ignore::DeprecationWarning"]
