@@ -9,6 +9,7 @@ Agreed between Badr (agents-langgraph) and Agrigah (pipelines, `k8s/jobs`). A ch
 - `metadata.name`: placeholder `retrain-template`; the agent sets `retrain-<first 8 chars of run_id>`.
 - `metadata.labels`: `app.kubernetes.io/part-of: infinity-mlops`, `app.kubernetes.io/component: retrain`; the agent adds `infinity.io/run-id: <run_id>`.
 - `spec.backoffLimit: 0`, `spec.ttlSecondsAfterFinished: 3600`, `spec.activeDeadlineSeconds: 1800`.
+- `spec.template.spec.enableServiceLinks: false`: Services in `infinity` would otherwise inject `<SERVICE>_PORT=tcp://...` vars such as `MLFLOW_PORT` that tools read as config (see #106). The agent keeps it as is.
 - One container named `trainer`, image `ghcr.io/toubani12/infinity-mlops/pipelines:latest`, `envFrom` ConfigMap `platform-config` and Secret `platform-secrets`.
 - Env vars the agent overrides on container `trainer`: `RUN_ID`, `WINDOW_DAYS` (default `7`), `TRAIN_CONFIG` (default `configs/xgb_baseline.yaml`), `DATA_URI` (default `s3://datasets/raw/creditcard.parquet`), `PREDICTIONS_URI` (default `s3://predictions/`).
 - Container command: `python -m training.retrain` (Agrigah provides it): trains on the reference data plus labeled recent predictions within the window, evaluates champion and challenger on the most recent labeled slice, registers the new version, sets alias `challenger`, and exits 0 whether or not the gate passed (exit ≠ 0 only on technical failure).
