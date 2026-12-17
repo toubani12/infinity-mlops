@@ -128,6 +128,12 @@ def test_build_job_patches_only_name_labels_and_contract_env():
     assert template["metadata"]["name"] == "retrain-template"
 
 
+def test_build_job_keeps_service_links_disabled():
+    job = build_job(load_template(str(TEMPLATE)), RUN_ID, settings())
+
+    assert job["spec"]["template"]["spec"]["enableServiceLinks"] is False
+
+
 def test_template_must_be_a_job_with_a_trainer_container(tmp_path):
     with pytest.raises(InvalidTemplate, match="batch/v1 Job"):
         build_job({"apiVersion": "v1", "kind": "Pod"}, RUN_ID, settings())

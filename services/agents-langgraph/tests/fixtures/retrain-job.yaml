@@ -16,6 +16,7 @@ spec:
       labels:
         app.kubernetes.io/component: retrain
     spec:
+      enableServiceLinks: false
       restartPolicy: Never
       containers:
         - name: trainer
