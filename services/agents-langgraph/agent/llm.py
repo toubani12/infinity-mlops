@@ -9,7 +9,7 @@ log = logging.getLogger(__name__)
 
 DEFAULTS = {
     "ollama": ("http://localhost:11434", "llama3.2"),
-    "anthropic": ("https://api.anthropic.com", "claude-haiku-4-5"),
+    "anthropic": ("https://api.anthropic.com", "claude-haiku-5-5"),
     "openai": ("https://api.openai.com", "gpt-4o-mini"),
 }
 
