@@ -1,6 +1,8 @@
 name: commit-lint
 
-on: pull_request
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
 
 jobs:
   commit-lint:
@@ -11,8 +13,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Check every commit in the PR
+        env:
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          for sha in $(git rev-list --no-merges origin/${{ github.base_ref }}..HEAD); do
+          for sha in $(git rev-list --no-merges "origin/$BASE_REF..HEAD"); do
             git log -1 --format=%B "$sha" > "$RUNNER_TEMP/msg"
             sh .githooks/commit-msg "$RUNNER_TEMP/msg" || { echo "::error::bad commit $sha"; exit 1; }
           done
@@ -22,3 +26,8 @@ jobs:
         run: |
           printf '%s\n' "$TITLE" > "$RUNNER_TEMP/title"
           sh .githooks/commit-msg "$RUNNER_TEMP/title"
+      - name: Check PR body
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n' "$BODY" | sh .githooks/check-attribution || { echo "::error::tool attribution in the PR body"; exit 1; }
