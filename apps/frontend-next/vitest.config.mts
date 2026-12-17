@@ -11,6 +11,7 @@ export default defineConfig({
     coverage: {
       include: ["src/lib/**", "src/components/**", "src/hooks/**"],
       reporter: ["text-summary", "text"],
+      thresholds: { lines: 70, statements: 70, functions: 70, branches: 70 },
     },
   },
 });
