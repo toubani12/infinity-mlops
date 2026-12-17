@@ -18,6 +18,7 @@ spec:
         app.kubernetes.io/part-of: infinity-mlops
         app.kubernetes.io/component: retrain
     spec:
+      enableServiceLinks: false
       restartPolicy: Never
       containers:
         - name: trainer
