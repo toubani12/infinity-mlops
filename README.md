@@ -8,6 +8,21 @@ Self-healing MLOps platform for real-time bank fraud detection.
 
 Transactions are scored as they arrive. A drift monitor compares recent predictions with the reference data, and when quality degrades a LangGraph agent retrains the model, compares the challenger with the production champion and asks a human to approve the promotion. Nothing reaches production without that approval.
 
+## Technical report
+
+**[Read the full technical report](docs/report/technical-report.md)**: architecture, event contracts, data and model, inference, drift monitoring, the self-healing agent, backend and dashboard, Kubernetes, observability, CI and the incidents met on the way, with sequence, state, ER and deployment diagrams and screenshots of a demo run.
+
+| Live transactions | Drift report | Grafana |
+|---|---|---|
+| [![Live transactions scored over SSE](docs/report/img/02-transactions.png)](docs/report/technical-report.md#10-analyst-dashboard) | [![Drift report with drifted features and PR-AUC drop](docs/report/img/05-drift-report.png)](docs/report/technical-report.md#7-drift-monitoring) | [![Grafana dashboard during the demo](docs/report/img/09-grafana.png)](docs/report/technical-report.md#12-observability) |
+
+| Champion (MLflow, ULB test block) | Value |
+|---|---|
+| PR-AUC | 0.797 |
+| Recall at 90 % precision | 0.757 |
+| p95 latency, one prediction | 1.37 ms |
+| Coverage gate | ≥ 70 % in every service, 90 to 98 % measured |
+
 ## Architecture
 
 ```mermaid
@@ -81,6 +96,7 @@ make e2e-demo                # weak champion, scored transactions, drift alert, 
 
 | Topic | Where |
 |---|---|
+| Technical report | [docs/report/technical-report.md](docs/report/technical-report.md) |
 | Local stack, ports, troubleshooting | [docs/runbooks/local-stack.md](docs/runbooks/local-stack.md) |
 | Minikube, overlays, network policies | [docs/runbooks/minikube.md](docs/runbooks/minikube.md) |
 | CI, images, kind end-to-end run | [docs/runbooks/ci.md](docs/runbooks/ci.md) |
